@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1419" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Daily Uplift" />
+<meta name="description" content="A little wiser, a little lighter — inspirational quotes, real good news, true stories and world-class book passages, every day." />
+<title>Daily Uplift — learn &amp; grow every day</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9C%A8</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9C%A8</text></svg>" />
+<style>
+:root {
+  --bg: #0f1419;
+  --bg-soft: #161c24;
+  --card: #1b232e;
+  --card-hover: #202a37;
+  --border: #2a3543;
+  --text: #e8edf2;
+  --text-dim: #9aa7b4;
+  --text-faint: #6b7886;
+  --accent: #ffb454;
+  --accent-soft: #3a2e1a;
+  --quote: #7fd1c1;
+  --world: #7aa2f7;
+  --story: #c4a7e7;
+  --book: #f7a07a;
+  --good: #9ece6a;
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(1200px 600px at 50% -10%, #1a2330 0%, var(--bg) 55%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(255, 180, 84, 0.18);
+  overflow-wrap: break-word;
+}
+
+/* Tap targets comfortable on touch screens */
+.tab, .btn, .je-del, .relevance summary { touch-action: manipulation; }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* ---------- Header ---------- */
+header.app-head { text-align: center; margin-bottom: 8px; }
+.app-title {
+  font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.app-title .spark { filter: drop-shadow(0 0 8px rgba(255, 180, 84, 0.5)); }
+.app-sub { color: var(--text-dim); font-size: 0.95rem; margin-top: 4px; }
+
+.meta-bar {
+  display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+  margin: 16px 0 8px; font-size: 0.85rem; color: var(--text-dim);
+}
+.meta-bar .pill {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center;
+}
+.meta-bar b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex; gap: 6px; justify-content: center; margin: 22px 0 26px;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  padding: 6px; border-radius: 999px; width: fit-content; margin-left: auto; margin-right: auto;
+}
+.tab {
+  border: none; background: transparent; color: var(--text-dim);
+  padding: 9px 20px; border-radius: 999px; cursor: pointer; font-size: 0.92rem;
+  font-weight: 600; transition: all 0.15s ease; font-family: var(--font);
+}
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--accent); color: #1a1206; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px 26px; margin-bottom: 22px;
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+  animation: rise 0.4s ease both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent);
+}
+.card.type-quote::before { background: var(--quote); }
+.card.type-world::before { background: var(--world); }
+.card.type-story::before { background: var(--story); }
+.card.type-book::before  { background: var(--book); }
+
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.kind {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 11px; border-radius: 999px;
+}
+.type-quote .kind { background: rgba(127, 209, 193, 0.14); color: var(--quote); }
+.type-world .kind { background: rgba(122, 162, 247, 0.14); color: var(--world); }
+.type-story .kind { background: rgba(196, 167, 231, 0.14); color: var(--story); }
+.type-book  .kind { background: rgba(247, 160, 122, 0.14); color: var(--book); }
+.card-head .label { color: var(--text-faint); font-size: 0.8rem; }
+
+.card-text {
+  font-family: var(--serif); font-size: 1.28rem; line-height: 1.5; color: #fff;
+  margin-bottom: 14px;
+}
+.type-world .card-text, .type-story .card-text {
+  font-family: var(--font); font-size: 1.08rem; line-height: 1.65;
+}
+.card-source { color: var(--text-dim); font-size: 0.95rem; font-style: italic; }
+.card-source::before { content: "— "; }
+
+/* ---------- Relevance ---------- */
+.relevance { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 6px; }
+.relevance details { margin-top: 4px; }
+.relevance summary {
+  cursor: pointer; list-style: none; padding: 10px 0; color: var(--accent);
+  font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
+  user-select: none;
+}
+.relevance summary::-webkit-details-marker { display: none; }
+.relevance summary .chev { transition: transform 0.2s ease; }
+.relevance details[open] summary .chev { transform: rotate(90deg); }
+
+.rel-grid { display: grid; gap: 12px; padding: 6px 0 4px; }
+.rel-item { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: start; }
+.rel-tag {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #1a1206; padding: 4px 0; border-radius: 6px; text-align: center;
+}
+.rel-tag.past { background: #8a93a0; }
+.rel-tag.present { background: var(--good); }
+.rel-tag.future { background: var(--accent); }
+.rel-text { color: var(--text-dim); font-size: 0.95rem; line-height: 1.55; }
+
+/* ---------- Notes ---------- */
+.note-block { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
+.note-label {
+  font-size: 0.82rem; font-weight: 700; color: var(--text-dim);
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+}
+.note-label .saved { color: var(--good); font-size: 0.76rem; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
+.note-label .saved.show { opacity: 1; }
+textarea.note {
+  width: 100%; min-height: 70px; resize: vertical; background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 12px; color: var(--text);
+  /* 16px keeps iOS Safari from auto-zooming when the note box is focused */
+  padding: 12px 14px; font-family: var(--font); font-size: 16px; line-height: 1.55;
+  transition: border-color 0.15s;
+}
+textarea.note:focus { outline: none; border-color: var(--accent); }
+textarea.note::placeholder { color: var(--text-faint); }
+.note-actions { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+.btn {
+  border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+  padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 600;
+  font-size: 0.88rem; font-family: var(--font); transition: all 0.15s;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #1a1206; border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.note-stamp { color: var(--text-faint); font-size: 0.78rem; margin-left: auto; }
+
+/* ---------- Journal ---------- */
+.journal-empty, .section-empty {
+  text-align: center; color: var(--text-faint); padding: 60px 20px; font-size: 1rem;
+}
+.journal-entry {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; margin-bottom: 16px;
+}
+.journal-entry .je-quote { font-family: var(--serif); color: var(--text); font-size: 1.05rem; margin-bottom: 6px; }
+.journal-entry .je-source { color: var(--text-faint); font-size: 0.85rem; font-style: italic; margin-bottom: 12px; }
+.journal-entry .je-note {
+  background: var(--bg-soft); border-left: 3px solid var(--accent); padding: 12px 14px;
+  border-radius: 8px; color: var(--text); white-space: pre-wrap; font-size: 0.98rem;
+}
+.journal-entry .je-stamp { color: var(--text-faint); font-size: 0.76rem; margin-top: 10px; display:flex; justify-content: space-between; }
+.je-stamp .je-del { color: var(--text-faint); cursor: pointer; background:none; border:none; font-size:0.76rem; }
+.je-stamp .je-del:hover { color: #f7768e; }
+
+/* ---------- Library ---------- */
+.lib-section-title {
+  font-size: 1.05rem; font-weight: 700; margin: 24px 0 12px; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.lib-item {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 10px; font-size: 0.96rem;
+}
+.lib-item .li-text { color: var(--text); }
+.lib-item .li-text.serif { font-family: var(--serif); }
+.lib-item .li-source { color: var(--text-faint); font-size: 0.82rem; font-style: italic; margin-top: 4px; }
+.lib-item.has-note { border-color: var(--accent); }
+.li-badge { color: var(--good); font-size: 0.75rem; font-weight: 600; }
+
+footer.app-foot { text-align: center; color: var(--text-faint); font-size: 0.8rem; margin-top: 40px; }
+footer.app-foot a { color: var(--text-dim); }
+
+.hidden { display: none !important; }
+
+/* ============================================================================
+   Responsive — phones & small screens
+   ============================================================================ */
+@media (max-width: 600px) {
+  .wrap { padding: 18px 13px 64px; }
+
+  .app-title { font-size: 1.45rem; }
+  .app-sub { font-size: 0.88rem; }
+
+  .meta-bar { gap: 8px; margin: 14px 0 6px; }
+  .meta-bar .pill { padding: 6px 11px; font-size: 0.8rem; }
+
+  /* Tabs span the full width and stay easy to tap */
+  .tabs { width: 100%; gap: 4px; margin: 18px 0 22px; }
+  .tab { flex: 1; padding: 11px 6px; font-size: 0.86rem; text-align: center; }
+
+  .card { padding: 19px 17px; margin-bottom: 18px; border-radius: 14px; }
+  .card-text { font-size: 1.16rem; }
+  .type-world .card-text, .type-story .card-text { font-size: 1.02rem; }
+
+  /* Stack Past/Present/Future labels above their text on narrow screens */
+  .rel-item { grid-template-columns: 1fr; gap: 4px; }
+  .rel-tag { width: 74px; padding: 3px 8px; }
+
+  .relevance summary { padding: 12px 0; }
+
+  /* Note actions: full-width primary button, stamp drops to its own line */
+  .note-actions { flex-wrap: wrap; }
+  .note-actions .btn { flex: 1 1 auto; padding: 11px 14px; }
+  .note-stamp { flex-basis: 100%; margin-left: 0; margin-top: 2px; }
+
+  .journal-entry, .lib-item { padding: 16px 15px; }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .app-title { font-size: 1.3rem; }
+  .card-text { font-size: 1.1rem; }
+  .tab { font-size: 0.8rem; padding: 10px 4px; }
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-head">
+      <div class="app-title"><span class="spark">✨</span> Daily Uplift</div>
+      <div class="app-sub">A little wiser, a little lighter — every four hours.</div>
+      <div class="meta-bar">
+        <span class="pill">📅 <b id="today-date">—</b></span>
+        <span class="pill">🔄 Next refresh in <b id="countdown">—</b></span>
+        <span class="pill">📝 <b id="note-count">0</b> notes saved</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-view="today">Today</button>
+      <button class="tab" data-view="journal">My Journal</button>
+      <button class="tab" data-view="library">Library</button>
+    </nav>
+
+    <main>
+      <section id="view-today"></section>
+      <section id="view-journal" class="hidden"></section>
+      <section id="view-library" class="hidden"></section>
+    </main>
+
+    <footer class="app-foot">
+      Content rotates on your device every 4 hours · books daily. Your notes are saved privately in this browser.
+      <br />Shared with ❤️ — keep what you write; it's yours.
+    </footer>
+  </div>
+
+  <script>
+/* =============================================================================
+   Daily Uplift — Content Library
+   -----------------------------------------------------------------------------
+   This file holds the curated, REAL content that the app rotates through on
+   your schedule (quotes / world good-news / stories every 4 hours, books daily).
+
+   Each item has a `relevance` write-up: a PAST, PRESENT and FUTURE real-world
+   example of why the idea matters. You can edit / extend this file by hand, or
+   let the AI refresh job regenerate it (see refresh-content.md).
+
+   Loaded as a plain <script> (sets window.CONTENT) so the app works by simply
+   double-clicking index.html — no server, no API key required.
+   ============================================================================= */
+
+window.CONTENT = {
+  // ---------------------------------------------------------------------------
+  // QUOTES — rotate every 4 hours
+  // ---------------------------------------------------------------------------
+  quotes: [
+    {
+      id: "q-gandhi-service",
+      type: "quote",
+      text: "The best way to find yourself is to lose yourself in the service of others.",
+      source: "Mahatma Gandhi",
+      relevance: {
+        past: "Gandhi himself was a nervous, unremarkable lawyer until he threw himself into the struggle for others' dignity in South Africa and India — service is literally where he became 'Gandhi'.",
+        present: "Modern psychology backs him up: studies on 'helper's high' and volunteering consistently link regular service to lower depression and a stronger sense of identity and purpose.",
+        future: "As automation reshapes work, the skills that stay irreplaceably human — care, mentorship, community building — are exactly the ones you grow by serving others."
+      }
+    },
+    {
+      id: "q-mlk-hope",
+      type: "quote",
+      text: "We must accept finite disappointment, but never lose infinite hope.",
+      source: "Martin Luther King Jr.",
+      relevance: {
+        past: "King spoke this amid jailings, bombings and setbacks; the Civil Rights Movement won not by avoiding defeat but by refusing to let defeats become final.",
+        present: "Anyone rebuilding after a layoff, an illness, or a failed venture lives this line — treating each loss as 'finite' is what makes a comeback possible.",
+        future: "Long problems (climate, disease, justice) are won across generations; durable hope, not short bursts of optimism, is what keeps the work going."
+      }
+    },
+    {
+      id: "q-mandela-impossible",
+      type: "quote",
+      text: "It always seems impossible until it's done.",
+      source: "Nelson Mandela",
+      relevance: {
+        past: "Ending apartheid and walking out of 27 years in prison to become president was 'impossible' — right up until Mandela and millions of others did it.",
+        present: "Every 'overnight success' you admire spent years in the 'impossible' phase where quitting would have looked reasonable.",
+        future: "Whatever big goal feels out of reach for you right now is, by definition, still in the 'seems impossible' stage — that's not a stop sign, it's the starting line."
+      }
+    },
+    {
+      id: "q-jobs-love-work",
+      type: "quote",
+      text: "The only way to do great work is to love what you do.",
+      source: "Steve Jobs",
+      relevance: {
+        past: "Jobs returned to a near-bankrupt Apple in 1997 out of devotion, not money, and the love-driven obsession with craft produced the iPod, iPhone and a trillion-dollar turnaround.",
+        present: "Research on intrinsic motivation shows people who find meaning in their work outperform and outlast those chasing only pay or status.",
+        future: "In a world where AI can copy competent-but-bored output, the differentiator becomes work done with genuine care — the kind machines can't fake."
+      }
+    },
+    {
+      id: "q-ford-think",
+      type: "quote",
+      text: "Whether you think you can, or you think you can't — you're right.",
+      source: "Henry Ford",
+      relevance: {
+        past: "Ford was mocked for the 'horseless carriage' and went bankrupt twice before the Model T; belief carried him through the years the evidence said stop.",
+        present: "The placebo effect and 'self-fulfilling prophecy' research show expectations physically and behaviorally shape outcomes — your forecast nudges reality.",
+        future: "Before attempting anything new, your private prediction quietly sets the ceiling on effort you'll invest — worth choosing it deliberately."
+      }
+    },
+    {
+      id: "q-dalai-happiness",
+      type: "quote",
+      text: "Happiness is not something ready made. It comes from your own actions.",
+      source: "Dalai Lama XIV",
+      relevance: {
+        past: "Forced into exile in 1959, the Dalai Lama built a life of evident joy not from circumstance but from daily practice — proof happiness is a verb.",
+        present: "The 85-year Harvard Study of Adult Development found the strongest predictor of happiness is the quality of relationships we actively tend, not what falls into our lap.",
+        future: "As consumer culture sells happiness as a purchase, the durable kind will keep coming from what you do — connection, contribution, craft."
+      }
+    },
+    {
+      id: "q-einstein-opportunity",
+      type: "quote",
+      text: "In the middle of difficulty lies opportunity.",
+      source: "Albert Einstein",
+      relevance: {
+        past: "Penicillin, Post-it Notes and microwave ovens were all born from accidents and 'failed' experiments that someone chose to read as openings.",
+        present: "Many of today's biggest companies (Airbnb, Uber, WhatsApp) were founded in the 2008–09 crisis, when the difficulty itself created the gap they filled.",
+        future: "Each disruption ahead — economic, technological, personal — will quietly hand opportunities to the few who look for them instead of only bracing for impact."
+      }
+    },
+    {
+      id: "q-oprah-wisdom",
+      type: "quote",
+      text: "Turn your wounds into wisdom.",
+      source: "Oprah Winfrey",
+      relevance: {
+        past: "Oprah survived a childhood of poverty and abuse and transformed that pain into a platform that helped millions feel seen — the wound became the work.",
+        present: "The field of 'post-traumatic growth' documents that many people emerge from hardship with deeper relationships, clarity and strength, not just scars.",
+        future: "The struggle you're in now is also raw material; processed honestly, it becomes the exact thing that lets you help someone else through theirs."
+      }
+    },
+    {
+      id: "q-roosevelt-dreams",
+      type: "quote",
+      text: "The future belongs to those who believe in the beauty of their dreams.",
+      source: "Eleanor Roosevelt",
+      relevance: {
+        past: "A painfully shy orphan, Eleanor reinvented herself into the most influential First Lady in history and a chief architect of the UN's Universal Declaration of Human Rights.",
+        present: "Goal-setting research shows vividly imagined, emotionally compelling goals are pursued harder and longer than vague 'shoulds'.",
+        future: "The futures that get built are first believed in — the people shaping the next decade are the ones who can still picture a better one."
+      }
+    },
+    {
+      id: "q-troosevelt-dowhatyoucan",
+      type: "quote",
+      text: "Do what you can, with what you have, where you are.",
+      source: "Theodore Roosevelt",
+      relevance: {
+        past: "A sickly, asthmatic child, Roosevelt built his body and character through sheer use of whatever was at hand — and became a conservation pioneer and president.",
+        present: "Every great project starts undercapitalized; founders and creators who ship with current resources beat those waiting for perfect conditions that never arrive.",
+        future: "Whatever you're putting off until you have more time, money or skill can usually be started today in a smaller, realer version."
+      }
+    },
+    {
+      id: "q-japanese-falldown",
+      type: "quote",
+      text: "Fall seven times, stand up eight.",
+      source: "Japanese proverb (Nana korobi ya oki)",
+      relevance: {
+        past: "Japan rebuilt from the devastation of 1945 into one of the world's largest economies within a few decades — a nation living out its own proverb.",
+        present: "Resilience research finds it's not the absence of falls but the speed and habit of getting back up that separates those who thrive from those who don't.",
+        future: "You will fall again — that's guaranteed. The only variable you control is whether 'stand up' stays automatic."
+      }
+    },
+    {
+      id: "q-ashe-startwhere",
+      type: "quote",
+      text: "Start where you are. Use what you have. Do what you can.",
+      source: "Arthur Ashe",
+      relevance: {
+        past: "Barred from whites-only courts as a Black child in segregated Virginia, Ashe practiced on whatever surface he could and became the first Black man to win Wimbledon.",
+        present: "The 'minimum viable product' mindset that powers modern startups is this quote in business form: launch from your real starting point, then improve.",
+        future: "Perfection is a stalling tactic; the next version of you is built by the imperfect action you take from exactly where you stand."
+      }
+    },
+    {
+      id: "q-rumi-light",
+      type: "quote",
+      text: "The wound is the place where the Light enters you.",
+      source: "Rumi",
+      relevance: {
+        past: "The Japanese art of kintsugi repairs broken pottery with gold, making the cracks the most beautiful part — a 500-year-old illustration of Rumi's idea.",
+        present: "People often report that their hardest seasons cracked open new empathy, faith or direction that comfort never could have.",
+        future: "Treating your current pain as an opening rather than only a defect changes what you'll let it teach you."
+      }
+    },
+    {
+      id: "q-aesop-kindness",
+      type: "quote",
+      text: "No act of kindness, no matter how small, is ever wasted.",
+      source: "Aesop",
+      relevance: {
+        past: "Aesop's fable of the mouse who frees a lion shows the smallest gesture returning at the moment it's most needed — a 2,500-year-old lesson still taught to children.",
+        present: "Studies on 'social contagion' show one act of generosity ripples outward through up to three degrees of people who never witnessed the original act.",
+        future: "Kindness you offer today plants outcomes you'll never see — which is exactly why it's never wasted."
+      }
+    },
+    {
+      id: "q-whitman-sunshine",
+      type: "quote",
+      text: "Keep your face always toward the sunshine — and shadows will fall behind you.",
+      source: "Walt Whitman",
+      relevance: {
+        past: "Whitman volunteered as a nurse during the American Civil War, tending the wounded daily, yet kept writing poetry celebrating life — facing the light amid real darkness.",
+        present: "Attention research shows we largely experience whatever we focus on; deliberately orienting toward the good is a skill, not just a mood.",
+        future: "What you choose to face each morning quietly decides where your 'shadows' — worries and regrets — end up sitting all day."
+      }
+    },
+    {
+      id: "q-laotzu-journey",
+      type: "quote",
+      text: "The journey of a thousand miles begins with a single step.",
+      source: "Lao Tzu",
+      relevance: {
+        past: "The Apollo program reached the Moon by breaking an 'impossible' goal into millions of single, testable steps over a decade.",
+        present: "Behavioral science's 'two-minute rule' — shrink any goal to a step you can't say no to — is this proverb turned into a productivity tool.",
+        future: "The big thing you want is unreachable in one leap and inevitable in enough small steps; today only asks for the next one."
+      }
+    },
+    {
+      id: "q-tutu-light",
+      type: "quote",
+      text: "Hope is being able to see that there is light despite all of the darkness.",
+      source: "Desmond Tutu",
+      relevance: {
+        past: "Tutu chaired South Africa's Truth and Reconciliation Commission, choosing forgiveness over revenge to keep a fragile new nation from civil war.",
+        present: "Hope, defined as believing your actions can improve the future, is measurably linked to academic achievement, health recovery and persistence.",
+        future: "Seeing light isn't denial of the dark — it's the precondition for doing anything about it."
+      }
+    },
+    {
+      id: "q-james-difference",
+      type: "quote",
+      text: "Act as if what you do makes a difference. It does.",
+      source: "William James",
+      relevance: {
+        past: "Rosa Parks was one tired seamstress on one bus — and her single act of staying seated helped ignite a movement that changed a nation.",
+        present: "Voting, recycling, mentoring — each feels too small to matter, yet aggregate change is just millions of people acting as if their bit counts.",
+        future: "The temptation to do nothing usually hides behind 'it won't matter'; James's point is that the assumption is simply false."
+      }
+    }
+  ],
+
+  // ---------------------------------------------------------------------------
+  // WORLD — documented, evergreen GOOD news about the world. Rotates every 4h.
+  // (The AI refresh job can replace these with fresh, current world events.)
+  // ---------------------------------------------------------------------------
+  world: [
+    {
+      id: "w-extreme-poverty",
+      type: "world",
+      text: "Global extreme poverty has collapsed: the share of humanity living on less than the international poverty line fell from about 38% in 1990 to under 9% today — over a billion people lifted out of destitution in a single generation.",
+      source: "World Bank / Our World in Data",
+      relevance: {
+        past: "For most of human history the overwhelming majority of people were desperately poor; mass prosperity is a very recent, hard-won development.",
+        present: "It's the biggest good-news story almost nobody hears, because it happens slowly and steadily rather than as a dramatic headline.",
+        future: "The remaining extreme poverty is concentrated and solvable — ending it within decades is now a realistic, costed goal, not a fantasy."
+      }
+    },
+    {
+      id: "w-smallpox",
+      type: "world",
+      text: "Smallpox — a disease that killed an estimated 300 million people in the 20th century alone — was declared fully eradicated in 1980. It remains the only human disease ever wiped from the planet.",
+      source: "World Health Organization",
+      relevance: {
+        past: "For 3,000 years smallpox scarred and blinded survivors and killed roughly a third of those it infected, including pharaohs and emperors.",
+        present: "It stands as living proof that coordinated, science-led human effort can permanently delete an ancient enemy.",
+        future: "Guinea worm and polio are now following the same path toward zero — eradication is becoming a repeatable achievement, not a one-off miracle."
+      }
+    },
+    {
+      id: "w-ozone",
+      type: "world",
+      text: "The ozone layer is healing. After the world banned ozone-destroying chemicals under the 1987 Montreal Protocol, the Antarctic ozone hole is shrinking and is on track to fully recover by around 2066.",
+      source: "UN Environment Programme / WMO",
+      relevance: {
+        past: "In the 1980s scientists discovered a growing hole that threatened to expose all life to dangerous UV radiation — a true planetary emergency.",
+        present: "Every nation on Earth ratified the treaty; it's the most successful global environmental agreement ever made.",
+        future: "It's the working template for climate action: when humanity agrees on the science and acts together, we can reverse global-scale damage."
+      }
+    },
+    {
+      id: "w-child-mortality",
+      type: "world",
+      text: "Child mortality has more than halved since 1990. The number of children dying before age five fell from about 12.5 million a year to under 5 million — meaning millions of families each year are spared the loss that was once routine.",
+      source: "UNICEF / WHO",
+      relevance: {
+        past: "Throughout history, losing several children was a normal part of life; high child death was simply assumed.",
+        present: "Vaccines, clean water, nutrition and basic healthcare quietly save more lives each year than any war ever took.",
+        future: "Closing the remaining gap is one of the most cost-effective ways to reduce human suffering — and it's actively being done."
+      }
+    },
+    {
+      id: "w-renewables",
+      type: "world",
+      text: "Clean energy is now the cheapest electricity in history. Solar and wind power costs have fallen roughly 80–90% in a decade, making new renewables cheaper than new fossil plants across most of the world.",
+      source: "International Energy Agency / IRENA",
+      relevance: {
+        past: "For a century, going green was assumed to mean paying more; clean energy was a luxury or a sacrifice.",
+        present: "Economics, not just idealism, now drives the energy transition — money and climate are finally pointing the same direction.",
+        future: "Falling costs mean the shift to clean power is accelerating on its own momentum, opening cheap energy to billions who lacked it."
+      }
+    },
+    {
+      id: "w-literacy",
+      type: "world",
+      text: "Most of humanity can now read. Global literacy has risen from roughly 12% two centuries ago to about 87% today — the fastest spread of a fundamental human capability in history.",
+      source: "UNESCO / Our World in Data",
+      relevance: {
+        past: "For millennia, reading and writing were the privilege of a tiny elite; the vast majority were locked out of recorded knowledge.",
+        present: "Nearly nine in ten people alive can now access books, contracts, medicine labels and the internet — an extraordinary democratization of knowledge.",
+        future: "As the last gaps close, especially for girls and women, the compounding returns to education will keep lifting health, income and freedom worldwide."
+      }
+    },
+    {
+      id: "w-polio",
+      type: "world",
+      text: "Polio is on the brink of eradication. Cases of wild poliovirus have fallen more than 99.9% since 1988 — from about 350,000 children paralyzed a year to a tiny handful, in just two countries.",
+      source: "Global Polio Eradication Initiative",
+      relevance: {
+        past: "Within living memory polio filled hospital wards with iron lungs and left millions of children unable to walk.",
+        present: "A 35-year global vaccination campaign by volunteers and health workers has all but finished the job.",
+        future: "Polio is poised to become only the second human disease ever eradicated — and the playbook will be reused on the next."
+      }
+    },
+    {
+      id: "w-guinea-worm",
+      type: "world",
+      text: "Guinea worm disease is almost gone. A painful parasite that infected 3.5 million people across 21 countries in 1986 has been driven down to only a handful of human cases a year — without any vaccine or drug, purely through education and clean-water filters.",
+      source: "The Carter Center",
+      relevance: {
+        past: "For thousands of years, victims endured worms up to a meter long emerging slowly through their skin, disabling whole farming villages each harvest.",
+        present: "It shows that even the poorest communities can defeat an ancient disease with simple tools and sustained cooperation.",
+        future: "It will likely be the first parasitic disease ever eradicated, and the first wiped out without medicine — a model of low-cost, high-impact change."
+      }
+    }
+  ],
+
+  // ---------------------------------------------------------------------------
+  // STORIES — real feel-good / inspiring human stories. Rotate every 4 hours.
+  // ---------------------------------------------------------------------------
+  stories: [
+    {
+      id: "s-forest-man",
+      type: "story",
+      text: "The Forest Man of India: In 1979, teenager Jadav Payeng found snakes dead on a barren sandbar, killed by heat with no tree cover. He started planting one tree a day, alone. Over 40 years he single-handedly grew Molai Forest — a 1,360-acre woodland now home to tigers, elephants, rhinos and deer.",
+      source: "Jadav Payeng, Assam, India",
+      relevance: {
+        past: "He had no funding, no organization and no audience — just a teenager, a barren island and a daily decision to plant.",
+        present: "His forest is now larger than New York's Central Park and has its own ecosystem of wildlife that returned on its own.",
+        future: "His life is the clearest answer to 'what can one person possibly do?' — the staggering compound interest of one small action repeated daily."
+      }
+    },
+    {
+      id: "s-miracle-hudson",
+      type: "story",
+      text: "Miracle on the Hudson: In January 2009, Captain Chesley 'Sully' Sullenberger lost both engines to a bird strike minutes after takeoff. With no power and no runway in reach, he glided US Airways Flight 1549 to a controlled landing on the icy Hudson River. All 155 people aboard survived.",
+      source: "US Airways Flight 1549",
+      relevance: {
+        past: "Sully had spent decades quietly studying flight safety and accumulating gliding experience that 'wasn't needed' — until the 208 seconds when it was.",
+        present: "Nearby ferries reached the floating plane within minutes; rescue was a chain of ordinary people doing their jobs fast and well.",
+        future: "It's the case study for why preparation that seems excessive in calm times is exactly what saves you in the crisis you didn't schedule."
+      }
+    },
+    {
+      id: "s-thai-cave",
+      type: "story",
+      text: "The Thai Cave Rescue: In 2018, twelve boys and their soccer coach were trapped 4 km deep in a flooding cave for 18 days. A spontaneous global team — Thai Navy SEALs, British cave divers, an Australian doctor and over 10,000 volunteers from dozens of countries — pulled off an unprecedented rescue. All thirteen came out alive.",
+      source: "Tham Luang cave, Thailand",
+      relevance: {
+        past: "Experts initially called a live rescue nearly impossible; the dive out was so dangerous that one volunteer diver lost his life preparing it.",
+        present: "Strangers who had never met flew across the planet, pooled wildly different skills, and trusted each other under extreme pressure.",
+        future: "It stands as proof of what humanity can do when borders, egos and nationalities dissolve in front of a shared goal."
+      }
+    },
+    {
+      id: "s-christmas-truce",
+      type: "story",
+      text: "The Christmas Truce of 1914: On Christmas Eve during World War I, soldiers on opposing sides of the Western Front laid down their weapons, climbed out of their trenches, exchanged gifts and food, sang carols together, and reportedly played football in no-man's-land — all without orders, simply by mutual choice.",
+      source: "Western Front, World War I",
+      relevance: {
+        past: "These were enemies under orders to kill each other, in one of history's bloodiest wars, who chose shared humanity for a day.",
+        present: "It's quietly retold every December as evidence that the line between 'enemy' and 'fellow human' is thinner and more crossable than we're told.",
+        future: "It remains a standing reminder that ordinary people, given a moment of freedom, often choose peace over the conflict handed to them."
+      }
+    },
+    {
+      id: "s-wikipedia",
+      type: "story",
+      text: "The encyclopedia the whole world built: Wikipedia is written and maintained for free by hundreds of thousands of volunteers, in over 300 languages, and given away to everyone with no ads and no charge. It's one of the most-visited sites on Earth, built almost entirely by strangers donating their knowledge.",
+      source: "The Wikipedia community",
+      relevance: {
+        past: "Critics in 2001 were certain a free encyclopedia anyone could edit would collapse into chaos and vandalism.",
+        present: "Instead it became a remarkably reliable shared reference that puts the sum of human knowledge in the pocket of anyone with a phone.",
+        future: "It's a working proof that large-scale generosity and cooperation can out-build commercial gatekeeping — a model for the open future."
+      }
+    },
+    {
+      id: "s-mister-rogers",
+      type: "story",
+      text: "Look for the helpers: Fred Rogers spent 33 years telling children they were loved exactly as they are. His mother's advice shaped a generation: 'When I was a boy and I would see scary things in the news, my mother would say, look for the helpers. You will always find people who are helping.'",
+      source: "Fred Rogers (Mister Rogers)",
+      relevance: {
+        past: "In 1969 Rogers calmly testified before a skeptical U.S. Senate and saved public television funding by simply describing the emotional needs of children.",
+        present: "'Look for the helpers' has become the go-to comfort shared after every disaster — a way to steady children and adults alike.",
+        future: "It's a reframing tool you can hand to anyone overwhelmed by bad news: shift attention from the harm to the helpers, and hope returns."
+      }
+    },
+    {
+      id: "s-free-hugs",
+      type: "story",
+      text: "Free Hugs: In 2004, after a lonely return home, a man known as Juan Mann walked into a busy mall holding a cardboard sign reading 'Free Hugs'. At first people avoided him; then one woman stepped forward. The simple gesture spread into a worldwide movement, with strangers offering hugs in cities across the globe.",
+      source: "The Free Hugs Campaign",
+      relevance: {
+        past: "It began with one person at his lowest point deciding to give the exact thing he himself needed.",
+        present: "It tapped a universal hunger for connection that crosses every language and culture — the sign needs almost no translation.",
+        future: "It's a reminder that you don't need money or permission to improve a stranger's day; sometimes you just need the courage to offer first."
+      }
+    },
+    {
+      id: "s-organ-chain",
+      type: "story",
+      text: "The kindness chain that saves lives: In a 'paired kidney donation chain', a stranger donates a kidney to someone they've never met, whose loved one then donates to the next patient, and so on. The longest chains have linked dozens of donors and recipients across a country — strangers literally giving a part of themselves to keep the chain alive.",
+      source: "Paired kidney donation programs",
+      relevance: {
+        past: "For years, willing donors who weren't a medical match for their own loved one could only watch them suffer on waiting lists.",
+        present: "A clever idea — match donors to other patients in a chain — turned that dead end into one of medicine's most moving cooperative networks.",
+        future: "It shows how reframing a problem around generosity and matching, rather than scarcity, can unlock life itself for people who'd run out of options."
+      }
+    }
+  ],
+
+  // ---------------------------------------------------------------------------
+  // BOOKS — real passages from world-class books. ONE updates each day.
+  // ---------------------------------------------------------------------------
+  books: [
+    {
+      id: "b-frankl-change",
+      type: "book",
+      text: "When we are no longer able to change a situation, we are challenged to change ourselves.",
+      source: "Viktor E. Frankl — Man's Search for Meaning",
+      relevance: {
+        past: "Frankl developed this insight inside Nazi concentration camps, observing who survived: those who found a reason to live, even when everything external was stripped away.",
+        present: "It's the backbone of modern cognitive therapy — when you can't change an event, you change your response to it, and your suffering changes with it.",
+        future: "For every fixed constraint you'll face, this draws the line between what you can't control and the one thing you always can: your stance toward it."
+      }
+    },
+    {
+      id: "b-aurelius-mind",
+      type: "book",
+      text: "You have power over your mind — not outside events. Realize this, and you will find strength.",
+      source: "Marcus Aurelius — Meditations",
+      relevance: {
+        past: "These were private notes of a Roman emperor steadying himself through plague, war and betrayal — wisdom written for an audience of one.",
+        present: "Stoicism is enjoying a huge revival among athletes, founders and soldiers precisely because this distinction lowers anxiety under pressure.",
+        future: "In an age engineered to hijack your attention and emotions, reclaiming sovereignty over your own mind becomes a core survival skill."
+      }
+    },
+    {
+      id: "b-coelho-universe",
+      type: "book",
+      text: "And, when you want something, all the universe conspires in helping you to achieve it.",
+      source: "Paulo Coelho — The Alchemist",
+      relevance: {
+        past: "Coelho's own manuscript was first published by a tiny press and barely sold — until he kept pursuing his 'Personal Legend' and it became one of history's best-selling books.",
+        present: "Stripped of mysticism, it describes a real effect: clear intention makes you notice and seize opportunities you'd otherwise walk right past.",
+        future: "Naming what you truly want primes your attention to spot the doors — the 'conspiracy' is partly you finally seeing what was always there."
+      }
+    },
+    {
+      id: "b-clear-systems",
+      type: "book",
+      text: "You do not rise to the level of your goals. You fall to the level of your systems.",
+      source: "James Clear — Atomic Habits",
+      relevance: {
+        past: "British Cycling went from also-rans to dominating the Olympics by chasing tiny 1% improvements across every system, not by setting a bolder goal.",
+        present: "It explains why every January's resolutions fail: goals set direction, but only daily systems produce results.",
+        future: "If you want a different future, the leverage isn't in wanting it more — it's in designing the small, repeatable routines that quietly build it."
+      }
+    },
+    {
+      id: "b-littleprince-heart",
+      type: "book",
+      text: "It is only with the heart that one can see rightly; what is essential is invisible to the eye.",
+      source: "Antoine de Saint-Exupéry — The Little Prince",
+      relevance: {
+        past: "A wartime pilot, Saint-Exupéry wrote this while in exile from occupied France, missing everything that truly mattered to him.",
+        present: "In a metrics-obsessed culture that counts followers, salaries and steps, it's a quiet warning that the most important things resist measurement.",
+        future: "As we optimize ever more of life by data, the discipline to still value the unmeasurable — love, meaning, trust — becomes more precious, not less."
+      }
+    },
+    {
+      id: "b-lee-skin",
+      type: "book",
+      text: "You never really understand a person until you consider things from his point of view — until you climb into his skin and walk around in it.",
+      source: "Harper Lee — To Kill a Mockingbird",
+      relevance: {
+        past: "Atticus Finch says this to his daughter in the segregated American South, modeling empathy in a town built on its absence.",
+        present: "It's the founding instruction for empathy, the skill at the root of good parenting, leadership, negotiation and reduced conflict.",
+        future: "In a polarized, algorithm-sorted world, the deliberate act of inhabiting another's perspective may be the most radical and needed skill there is."
+      }
+    },
+    {
+      id: "b-thoreau-dreams",
+      type: "book",
+      text: "Go confidently in the direction of your dreams! Live the life you've imagined.",
+      source: "Henry David Thoreau — Walden",
+      relevance: {
+        past: "Thoreau wrote it after living deliberately alone at Walden Pond, testing whether a simpler, self-directed life was possible — and finding it was.",
+        present: "It fuels every modern movement toward intentional living — minimalism, 'find your why', the redefinition of success beyond money.",
+        future: "As old default scripts (one job, one path) dissolve, the responsibility and freedom to design your own life only grows."
+      }
+    },
+    {
+      id: "b-tolle-now",
+      type: "book",
+      text: "Realize deeply that the present moment is all you have.",
+      source: "Eckhart Tolle — The Power of Now",
+      relevance: {
+        past: "Tolle wrote this after years of crippling anxiety and depression broke open into a sudden, lasting peace rooted in presence.",
+        present: "Mindfulness, now backed by thousands of studies and used in hospitals and schools, is essentially the trained ability to return to now.",
+        future: "As devices fragment attention into ever-smaller slivers, the capacity to be fully present becomes both rarer and more valuable."
+      }
+    },
+    {
+      id: "b-rilke-questions",
+      type: "book",
+      text: "Be patient toward all that is unsolved in your heart and try to love the questions themselves.",
+      source: "Rainer Maria Rilke — Letters to a Young Poet",
+      relevance: {
+        past: "Rilke wrote this in 1903 to a 19-year-old asking whether he was good enough to be a poet — counseling patience over premature answers.",
+        present: "In a culture addicted to instant answers and hot takes, it's permission to sit with uncertainty instead of forcing false resolution.",
+        future: "Many of life's biggest questions — purpose, love, identity — are 'lived into' over years; learning to love the open question is a lifelong asset."
+      }
+    },
+    {
+      id: "b-frank-improve",
+      type: "book",
+      text: "How wonderful it is that nobody need wait a single moment before starting to improve the world.",
+      source: "Anne Frank — The Diary of a Young Girl",
+      relevance: {
+        past: "A teenager wrote this while hiding from the Nazis in a cramped attic — finding agency and hope in the most confined circumstances imaginable.",
+        present: "It dismantles the most common excuse for inaction: that you must first be older, richer, qualified or 'ready' to do good.",
+        future: "Whatever positive change you're postponing, this is the reminder that the only required start time is now."
+      }
+    },
+    {
+      id: "b-dweck-becoming",
+      type: "book",
+      text: "Becoming is better than being.",
+      source: "Carol S. Dweck — Mindset",
+      relevance: {
+        past: "Dweck's decades of research showed children praised for effort kept improving, while those praised for being 'smart' avoided challenges that risked the label.",
+        present: "The 'growth mindset' now shapes how top schools, athletes and companies frame failure — as data, not verdict.",
+        future: "In a world where skills go obsolete fast, identifying as someone who is 'becoming' rather than fixed is the trait that keeps you adaptable."
+      }
+    },
+    {
+      id: "b-kahneman-important",
+      type: "book",
+      text: "Nothing in life is as important as you think it is while you are thinking about it.",
+      source: "Daniel Kahneman — Thinking, Fast and Slow",
+      relevance: {
+        past: "Nobel laureate Kahneman called this the 'focusing illusion' after experiments showed people massively overrate how much any single factor affects happiness.",
+        present: "It explains why the raise, the move or the purchase you're sure will change everything rarely moves your baseline mood for long.",
+        future: "Catching the focusing illusion in real time saves you from huge decisions made under the spell of one temporarily-loud factor."
+      }
+    },
+    {
+      id: "b-covey-decisions",
+      type: "book",
+      text: "I am not a product of my circumstances. I am a product of my decisions.",
+      source: "Stephen R. Covey — The 7 Habits of Highly Effective People",
+      relevance: {
+        past: "Covey built this on Frankl's camp survival insight: between stimulus and response lies a space, and in that space is our freedom to choose.",
+        present: "It's the dividing line between a victim narrative and an ownership narrative — and the people who own their choices consistently fare better.",
+        future: "Your circumstances next year are partly fixed and partly the sum of small decisions you haven't made yet — this points you at the part you control."
+      }
+    },
+    {
+      id: "b-kabatzinn-surf",
+      type: "book",
+      text: "You can't stop the waves, but you can learn to surf.",
+      source: "Jon Kabat-Zinn — Wherever You Go, There You Are",
+      relevance: {
+        past: "Kabat-Zinn brought meditation into hospitals in 1979, teaching chronic-pain patients to work with sensations they couldn't make disappear.",
+        present: "It reframes stress management honestly: the goal isn't a calm life with no waves, but the skill to ride the ones that come.",
+        future: "Change and difficulty are guaranteed; investing in your 'surfing' — your capacity to stay balanced amid turbulence — pays off forever."
+      }
+    },
+    {
+      id: "b-hesse-wisdom",
+      type: "book",
+      text: "Wisdom cannot be imparted. Knowledge can be communicated, but not wisdom.",
+      source: "Hermann Hesse — Siddhartha",
+      relevance: {
+        past: "Hesse's Siddhartha leaves even the Buddha to seek truth through his own lived experience rather than borrowed teaching.",
+        present: "It explains why advice so often bounces off us: we accept knowledge from others, but wisdom only sticks when we live it ourselves.",
+        future: "As information becomes infinite and instant, the bottleneck shifts to wisdom — which still has to be earned through experience, not downloaded."
+      }
+    },
+    {
+      id: "b-laotzu-letgo",
+      type: "book",
+      text: "When I let go of what I am, I become what I might be.",
+      source: "Lao Tzu — Tao Te Ching",
+      relevance: {
+        past: "Written some 2,500 years ago, it captures the paradox that clinging to a fixed self-image blocks the very growth we want.",
+        present: "Every reinvention — career change, recovery, new identity after loss — begins with releasing who we insisted we were.",
+        future: "The person you could become is partly hidden behind the labels you're currently defending; loosening your grip is what frees them."
+      }
+    },
+    {
+      id: "b-dostoevsky-livefor",
+      type: "book",
+      text: "The mystery of human existence lies not in just staying alive, but in finding something to live for.",
+      source: "Fyodor Dostoevsky — The Brothers Karamazov",
+      relevance: {
+        past: "Dostoevsky faced a mock execution and years in a Siberian prison camp, emerging convinced that meaning, not mere survival, is what sustains a person.",
+        present: "Research links a strong sense of purpose to longer life, better health and faster recovery — the science is catching up to the novelist.",
+        future: "Material security is necessary but not sufficient; building a future worth living in requires deciding what you're living for."
+      }
+    },
+    {
+      id: "b-dumas-waithope",
+      type: "book",
+      text: "All human wisdom is contained in these two words, 'Wait and Hope.'",
+      source: "Alexandre Dumas — The Count of Monte Cristo",
+      relevance: {
+        past: "The line closes an epic of unjust imprisonment, patient endurance and eventual restoration — wisdom earned across decades of waiting.",
+        present: "It pushes back on a culture of instant everything: some of life's best outcomes only come to those who can pair patience with hope.",
+        future: "When you're mid-struggle with no visible payoff yet, 'wait and hope' is the stance that keeps you in the game long enough to see the turn."
+      }
+    },
+    {
+      id: "b-gilbert-fear",
+      type: "book",
+      text: "Your fear will always be triggered by your creativity, because creativity asks you to enter into realms of uncertain outcome.",
+      source: "Elizabeth Gilbert — Big Magic",
+      relevance: {
+        past: "Gilbert wrote this after the runaway success of Eat, Pray, Love left her terrified of failing to live up to it — and creating anyway.",
+        present: "It normalizes the fear every maker feels: fear isn't a sign you're doing something wrong, it's a sign you're doing something new.",
+        future: "Since fear never fully leaves, the skill isn't eliminating it but letting it ride along without letting it drive — and creating regardless."
+      }
+    },
+    {
+      id: "b-pressfield-work",
+      type: "book",
+      text: "The most important thing about art is to work. Nothing else matters except sitting down every day and trying.",
+      source: "Steven Pressfield — The War of Art",
+      relevance: {
+        past: "Pressfield spent decades failing and quitting before he learned to beat what he calls 'Resistance' by simply showing up at the desk daily.",
+        present: "It's the antidote to waiting for inspiration: professionals work on schedule; amateurs wait to feel like it.",
+        future: "Any skill or body of work you want years from now is built by the unglamorous act of sitting down and trying today, and again tomorrow."
+      }
+    },
+    {
+      id: "b-csik-stretched",
+      type: "book",
+      text: "The best moments usually occur when a person's body or mind is stretched to its limits in a voluntary effort to accomplish something difficult and worthwhile.",
+      source: "Mihaly Csikszentmihalyi — Flow",
+      relevance: {
+        past: "Csikszentmihalyi interviewed thousands — artists, athletes, surgeons — and found their happiest states came during effortful focus, not relaxation.",
+        present: "It challenges the assumption that ease equals happiness; deep satisfaction tends to come from challenge met with skill, a state he called 'flow'.",
+        future: "Designing your life for more flow — hard, absorbing, worthwhile work — is a more reliable path to fulfillment than chasing comfort."
+      }
+    },
+    {
+      id: "b-duckworth-endurance",
+      type: "book",
+      text: "Enthusiasm is common. Endurance is rare.",
+      source: "Angela Duckworth — Grit",
+      relevance: {
+        past: "Duckworth's research at West Point and beyond found that 'grit' — passion plus perseverance — predicted success better than talent or IQ.",
+        present: "It reframes achievement away from the myth of the gifted prodigy and toward the unglamorous power of sustained effort.",
+        future: "Almost anyone can start something excited; the rare and decisive trait is still being there months later — and that one is trainable."
+      }
+    },
+    {
+      id: "b-holiday-obstacle",
+      type: "book",
+      text: "The impediment to action advances action. What stands in the way becomes the way.",
+      source: "Ryan Holiday — The Obstacle Is the Way (after Marcus Aurelius)",
+      relevance: {
+        past: "Holiday traces this Stoic idea through figures like Lincoln and Edison, who repeatedly turned their biggest obstacles into their defining advantages.",
+        present: "It flips problem-solving on its head: the obstacle isn't blocking the path, it often is the path to growth, differentiation or breakthrough.",
+        future: "The next thing that gets in your way is also, reliably, your next opportunity to get better — if you choose to read it that way."
+      }
+    },
+    {
+      id: "b-harari-cooperate",
+      type: "book",
+      text: "Large numbers of strangers can cooperate successfully by believing in common myths.",
+      source: "Yuval Noah Harari — Sapiens",
+      relevance: {
+        past: "Harari argues this is humanity's superpower: shared stories about money, nations and laws let millions of strangers coordinate as no other species can.",
+        present: "It explains how global supply chains, currencies and institutions hold together — on shared belief far more than on force.",
+        future: "The stories we choose to believe in next — about progress, cooperation and who counts as 'us' — will shape what we're able to build together."
+      }
+    },
+    {
+      id: "b-radmacher-courage",
+      type: "book",
+      text: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'",
+      source: "Mary Anne Radmacher — Courage Doesn't Always Roar",
+      relevance: {
+        past: "The line spread quietly by word of mouth for years before the book, because so many people recognized their own private struggles in it.",
+        present: "It redefines courage for ordinary life: not dramatic heroics, but the daily decision to keep going when no one is watching.",
+        future: "On the hard days ahead, this lowers the bar from 'be heroic' to the only thing actually required: come back and try again tomorrow."
+      }
+    },
+    {
+      id: "b-addair-fear",
+      type: "book",
+      text: "Everything you've ever wanted is on the other side of fear.",
+      source: "George Addair",
+      relevance: {
+        past: "Addair built and lost fortunes before founding personal-growth seminars centered on the idea that fear, not lack of ability, is what stops most people.",
+        present: "Public speaking, asking for the raise, starting the business, saying 'I love you' — the gateway to nearly every growth is a wall of fear.",
+        future: "Mapping where your fear sits is often a reliable map of where your growth is waiting — fear marks the door, not the dead end."
+      }
+    },
+    {
+      id: "b-reeve-hope",
+      type: "book",
+      text: "Once you choose hope, anything's possible.",
+      source: "Christopher Reeve",
+      relevance: {
+        past: "Paralyzed from the neck down after a riding accident, the actor who'd played Superman became a relentless advocate for spinal-cord research.",
+        present: "He reframed heroism itself: 'A hero is an ordinary individual who finds the strength to persevere and endure in spite of overwhelming obstacles.'",
+        future: "Hope here isn't passive wishing — it's a deliberate choice that reopens possibilities despair had closed, no matter the circumstances."
+      }
+    },
+    {
+      id: "b-lindbergh-gratitude",
+      type: "book",
+      text: "One can never pay in gratitude; one can only pay 'in kind' somewhere else in life.",
+      source: "Anne Morrow Lindbergh — Gift from the Sea",
+      relevance: {
+        past: "Lindbergh wrote these reflections on a quiet seaside retreat, thinking about how love and kindness actually move through a life.",
+        present: "It captures why 'paying it forward' resonates: many gifts can't be repaid to the giver, only passed onward to someone new.",
+        future: "It reframes everything you've been given — by parents, teachers, strangers — as a debt best settled by helping the next person along."
+      }
+    },
+    {
+      id: "b-ashe-startsmall",
+      type: "book",
+      text: "True heroism is remarkably sober, very undramatic. It is not the urge to surpass all others at whatever cost, but the urge to serve others at whatever cost.",
+      source: "Arthur Ashe — Days of Grace",
+      relevance: {
+        past: "Ashe wrote his memoir while dying of AIDS contracted from a transfusion, spending his final energy on activism rather than self-pity.",
+        present: "It corrects the highlight-reel version of heroism sold by media: the real thing is usually quiet, costly and unphotographed.",
+        future: "It sets a humbler, truer aim for a life well spent — measured by service given, not attention won."
+      }
+    }
+  ]
+};
+  </script>
+  <script>
+/* =============================================================================
+   Daily Uplift — app logic
+   - Rotates content on a real 4-hour schedule (books rotate daily)
+   - Shows past / present / future relevance for each item
+   - Lets you write & save a private note per item (localStorage)
+   ============================================================================= */
+
+(function () {
+  "use strict";
+
+  const C = window.CONTENT || { quotes: [], world: [], stories: [], books: [] };
+  const NOTES_KEY = "dailyUplift.notes.v1";
+  const SLOT_MS = 4 * 60 * 60 * 1000; // 4 hours
+
+  const KIND_LABEL = {
+    quote: "Quote",
+    world: "Good News from the World",
+    story: "Inspiring Story",
+    book:  "From a World-Class Book",
+  };
+
+  /* ---------- notes storage ---------- */
+  function loadNotes() {
+    try { return JSON.parse(localStorage.getItem(NOTES_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function saveNotes(notes) {
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+  }
+  function getNote(id) { return loadNotes()[id] || null; }
+  function setNote(id, text) {
+    const notes = loadNotes();
+    if (text && text.trim()) {
+      const prev = notes[id];
+      notes[id] = { text: text.trim(), updated: Date.now(), created: prev ? prev.created : Date.now() };
+    } else {
+      delete notes[id];
+    }
+    saveNotes(notes);
+    updateNoteCount();
+  }
+  function updateNoteCount() {
+    const n = Object.keys(loadNotes()).length;
+    const el = document.getElementById("note-count");
+    if (el) el.textContent = n;
+  }
+
+  /* ---------- scheduling ---------- */
+  // Global slot index since the Unix epoch (changes every 4 hours, same on this device).
+  function currentSlot() { return Math.floor(Date.now() / SLOT_MS); }
+  function currentDay()  { return Math.floor(Date.now() / 86400000); }
+
+  // Pick rotating items. Offsets keep the four categories from marching in lockstep.
+  function pickToday() {
+    const slot = currentSlot();
+    const day  = currentDay();
+    const out = [];
+    if (C.quotes && C.quotes.length)  out.push(C.quotes[ slot               % C.quotes.length ]);
+    if (C.world  && C.world.length)   out.push(C.world[ (slot + 1)          % C.world.length ]);
+    if (C.stories && C.stories.length) out.push(C.stories[ (slot + 2)       % C.stories.length ]);
+    if (C.books  && C.books.length)   out.push(C.books[ day                 % C.books.length ]);
+    return out.filter(Boolean);
+  }
+
+  /* ---------- formatting ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function fmtDate(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+  function fmtStamp(ts) {
+    const d = new Date(ts);
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  /* ---------- card rendering ---------- */
+  function relevanceHTML(rel) {
+    if (!rel) return "";
+    const row = (tag, cls, txt) => txt ? `
+      <div class="rel-item">
+        <div class="rel-tag ${cls}">${tag}</div>
+        <div class="rel-text">${esc(txt)}</div>
+      </div>` : "";
+    return `
+      <div class="relevance">
+        <details>
+          <summary><span class="chev">▶</span> Why this matters — real past, present &amp; future</summary>
+          <div class="rel-grid">
+            ${row("Past", "past", rel.past)}
+            ${row("Present", "present", rel.present)}
+            ${row("Future", "future", rel.future)}
+          </div>
+        </details>
+      </div>`;
+  }
+
+  function cardHTML(item) {
+    const note = getNote(item.id);
+    const isProse = item.type === "world" || item.type === "story";
+    return `
+      <article class="card type-${item.type}" data-id="${esc(item.id)}">
+        <div class="card-head">
+          <span class="kind">${esc(KIND_LABEL[item.type] || item.type)}</span>
+        </div>
+        <div class="card-text${isProse ? "" : " quote-text"}">${esc(item.text)}</div>
+        <div class="card-source">${esc(item.source)}</div>
+        ${relevanceHTML(item.relevance)}
+        <div class="note-block">
+          <div class="note-label">
+            <span>📝 My perspective</span>
+            <span class="saved">✓ Saved</span>
+          </div>
+          <textarea class="note" placeholder="What does this mean to you? Write your own take…">${note ? esc(note.text) : ""}</textarea>
+          <div class="note-actions">
+            <button class="btn primary save-note">Save note</button>
+            <button class="btn clear-note">Clear</button>
+            <span class="note-stamp">${note ? "Last saved " + fmtStamp(note.updated) : ""}</span>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function wireCard(card) {
+    const id = card.getAttribute("data-id");
+    const ta = card.querySelector("textarea.note");
+    const savedBadge = card.querySelector(".saved");
+    const stamp = card.querySelector(".note-stamp");
+    let timer = null;
+
+    function persist(showBadge) {
+      setNote(id, ta.value);
+      const note = getNote(id);
+      stamp.textContent = note ? "Last saved " + fmtStamp(note.updated) : "";
+      if (showBadge) {
+        savedBadge.classList.add("show");
+        setTimeout(() => savedBadge.classList.remove("show"), 1500);
+      }
+    }
+    // autosave (debounced) while typing
+    ta.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(() => persist(true), 800);
+    });
+    card.querySelector(".save-note").addEventListener("click", () => persist(true));
+    card.querySelector(".clear-note").addEventListener("click", () => {
+      ta.value = ""; persist(false);
+    });
+  }
+
+  /* ---------- views ---------- */
+  function renderToday() {
+    const host = document.getElementById("view-today");
+    const items = pickToday();
+    host.innerHTML = items.map(cardHTML).join("");
+    host.querySelectorAll(".card").forEach(wireCard);
+  }
+
+  function renderJournal() {
+    const host = document.getElementById("view-journal");
+    const notes = loadNotes();
+    const ids = Object.keys(notes).sort((a, b) => notes[b].updated - notes[a].updated);
+    if (!ids.length) {
+      host.innerHTML = `<div class="journal-empty">Your journal is empty.<br/>Write your perspective on anything in <b>Today</b> or <b>Library</b> and it'll appear here.</div>`;
+      return;
+    }
+    const byId = indexAll();
+    host.innerHTML = ids.map(id => {
+      const note = notes[id];
+      const item = byId[id];
+      const head = item
+        ? `<div class="je-quote">${esc(item.text)}</div><div class="je-source">— ${esc(item.source)}</div>`
+        : `<div class="je-source">(original item no longer in library)</div>`;
+      return `
+        <div class="journal-entry" data-id="${esc(id)}">
+          ${head}
+          <div class="je-note">${esc(note.text)}</div>
+          <div class="je-stamp">
+            <span>Saved ${fmtStamp(note.updated)}</span>
+            <button class="je-del" data-id="${esc(id)}">Delete</button>
+          </div>
+        </div>`;
+    }).join("");
+    host.querySelectorAll(".je-del").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setNote(btn.getAttribute("data-id"), "");
+        renderJournal();
+      });
+    });
+  }
+
+  function renderLibrary() {
+    const host = document.getElementById("view-library");
+    const sections = [
+      ["Quotes", C.quotes, false],
+      ["Good News from the World", C.world, true],
+      ["Inspiring Stories", C.stories, true],
+      ["World-Class Books", C.books, false],
+    ];
+    const notes = loadNotes();
+    host.innerHTML = sections.map(([title, arr, prose]) => {
+      if (!arr || !arr.length) return "";
+      const items = arr.map(it => {
+        const has = notes[it.id];
+        return `
+          <div class="lib-item ${has ? "has-note" : ""}">
+            <div class="li-text ${prose ? "" : "serif"}">${esc(it.text)}</div>
+            <div class="li-source">— ${esc(it.source)} ${has ? '<span class="li-badge">· ✎ you wrote a note</span>' : ""}</div>
+          </div>`;
+      }).join("");
+      return `<div class="lib-section-title">${esc(title)} <span style="color:var(--text-faint);font-weight:400">(${arr.length})</span></div>${items}`;
+    }).join("");
+  }
+
+  function indexAll() {
+    const idx = {};
+    ["quotes", "world", "stories", "books"].forEach(k => (C[k] || []).forEach(it => { idx[it.id] = it; }));
+    return idx;
+  }
+
+  /* ---------- tabs ---------- */
+  function showView(name) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
+    ["today", "journal", "library"].forEach(v => {
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+    });
+    if (name === "today") renderToday();
+    if (name === "journal") renderJournal();
+    if (name === "library") renderLibrary();
+  }
+  document.querySelectorAll(".tab").forEach(t => {
+    t.addEventListener("click", () => showView(t.dataset.view));
+  });
+
+  /* ---------- countdown + auto-rotate ---------- */
+  function tick() {
+    const now = Date.now();
+    const nextSlotAt = (Math.floor(now / SLOT_MS) + 1) * SLOT_MS;
+    let ms = nextSlotAt - now;
+    const h = Math.floor(ms / 3600000); ms -= h * 3600000;
+    const m = Math.floor(ms / 60000);   ms -= m * 60000;
+    const s = Math.floor(ms / 1000);
+    const el = document.getElementById("countdown");
+    if (el) el.textContent = `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+  }
+
+  let lastSlot = currentSlot();
+  let lastDay = currentDay();
+  function watchRotation() {
+    const slot = currentSlot(), day = currentDay();
+    if (slot !== lastSlot || day !== lastDay) {
+      lastSlot = slot; lastDay = day;
+      // only re-render Today if it's the active view, else it'll refresh on next visit
+      if (!document.getElementById("view-today").classList.contains("hidden")) renderToday();
+    }
+  }
+
+  /* ---------- init ---------- */
+  document.getElementById("today-date").textContent = fmtDate(Date.now());
+  updateNoteCount();
+  renderToday();
+  tick();
+  setInterval(() => { tick(); watchRotation(); }, 1000);
+})();
+  </script>
+</body>
+</html>
